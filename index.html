@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carmita Mini App Test</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body {
+    font-family: -apple-system, sans-serif;
+    background: var(--tg-theme-bg-color, #ffffff);
+    color: var(--tg-theme-text-color, #000000);
+    text-align: center;
+    padding: 40px 20px;
+  }
+  h1 { font-size: 22px; }
+  .card {
+    background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+  button {
+    background: var(--tg-theme-button-color, #2481cc);
+    color: var(--tg-theme-button-text-color, #ffffff);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <h1>🎉 Mini App de prueba</h1>
+  <div class="card" id="userInfo">Cargando datos...</div>
+  <div class="card" id="themeInfo">Tema: cargando...</div>
+  <button onclick="probar()">Probar vibración</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+    document.getElementById('userInfo').innerText = user
+      ? `Hola, ${user.first_name}! (id: ${user.id})`
+      : 'No se detectó usuario (probando fuera de Telegram)';
+
+    document.getElementById('themeInfo').innerText =
+      `Color de fondo: ${tg.themeParams.bg_color || 'default'}`;
+
+    function probar() {
+      tg.HapticFeedback.notificationOccurred('success');
+      tg.showAlert('¡Funciona! Esto es una Mini App real corriendo dentro de Telegram.');
+    }
+  </script>
+</body>
+</html>
